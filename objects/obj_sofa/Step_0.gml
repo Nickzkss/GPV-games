@@ -2,6 +2,10 @@
 var _player = instance_find(obj_player, 0);
 
 if (global.id_dialogo_escolha == idd_dialogo_escolha && global.escolheu) {
+	
+	if (global.day != 7 or global.day != 1){
+		global.churrasco = false;
+	}
 
     if ((global.Diamlyka == global.day) && !global._tem_cigarro) {
         exit;

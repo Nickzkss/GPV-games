@@ -3,6 +3,10 @@
 var _cam = view_get_camera(0);
 var _p = instance_find(obj_player, 0);
 
+if (!instance_exists(obj_playeralarm)){
+	instance_create_depth(0,0,0,obj_playeralarm);
+}
+
 if (_cam != -1 && _p != noone) {
 
     var _camw = camera_get_view_width(_cam);
@@ -23,7 +27,7 @@ if (_cam != -1 && _p != noone) {
 
 #region DIALOGOS
 
-if (global.inte && (caixa || global.inv_dialogo)) {
+if (global.inte && (caixa || global.inv_dialogo || global.documento_aberto)) {
 
     if (array_length(global.dialogos) <= 0
     || global.id < 0

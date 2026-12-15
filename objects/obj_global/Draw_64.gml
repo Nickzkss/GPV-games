@@ -262,16 +262,40 @@ else {
     caixa = false;
 }
 
-if (global.documento_aberto) {
+#region DOCUMENTO
+
+if (global.documento_aberto && global.documento_sprite != -1) {
+
+    var _gui_w = display_get_gui_width();
+    var _gui_h = display_get_gui_height();
 
     var _largura = sprite_get_width(global.documento_sprite);
     var _altura = sprite_get_height(global.documento_sprite);
 
-    draw_sprite(
+    var _escala = min(
+        (_gui_w * 0.8) / _largura,
+        (_gui_h * 0.8) / _altura
+    );
+
+    draw_set_alpha(0.85);
+    draw_set_color(c_black);
+    draw_rectangle(0, 0, _gui_w, _gui_h, false);
+
+    draw_set_alpha(1);
+    draw_set_color(c_white);
+
+    draw_sprite_ext(
         global.documento_sprite,
         0,
-        (display_get_gui_width() - _largura) / 2,
-        (display_get_gui_height() - _altura) / 2
+        _gui_w / 2,
+        _gui_h / 2,
+        _escala,
+        _escala,
+        0,
+        c_white,
+        1
     );
 
 }
+
+#endregion

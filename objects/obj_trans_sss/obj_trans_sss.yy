@@ -13,7 +13,10 @@
     "name":"Trannsição",
     "path":"folders/Objetos/Trannsição.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_trans_sp",
+    "path":"objects/obj_trans_sp/obj_trans_sp.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

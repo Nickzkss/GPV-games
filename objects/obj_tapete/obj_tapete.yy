@@ -12,7 +12,10 @@
     "name":"Sala",
     "path":"folders/Objetos/Interação/Sala.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_int",
+    "path":"objects/obj_int/obj_int.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

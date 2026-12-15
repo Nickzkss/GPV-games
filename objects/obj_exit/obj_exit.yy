@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Menu",
-    "path":"folders/Objetos/Interação/Menu.yy",
+    "path":"folders/Objetos/Hud/Menu.yy",
   },
   "parentObjectId":null,
   "persistent":false,

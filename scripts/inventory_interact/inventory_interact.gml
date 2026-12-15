@@ -45,6 +45,11 @@ function inventory_interact(_nome, _player) {
             // O celular sempre pode ser utilizado.
             // O resultado depende de ter assistido ao jornal.
             return true;
+			
+		case "Calendário Velho":
+
+		    view_document(spr_calendario, 233, 234);
+		    return true;
 
     }
 
