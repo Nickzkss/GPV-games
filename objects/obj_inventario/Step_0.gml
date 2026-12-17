@@ -37,12 +37,7 @@ if (keyboard_check_pressed(ord("M")) && !global.inte) {
 
 var _player = instance_find(obj_player, 0);
 
-if (_player != noone) {
-
-    var _total = array_length(_player.inventario);
-
-
-    
+if (_player != noone) {    
 	
 #region GERENCIAR ITENS FORA DOS SLOTS VISÍVEIS
 
