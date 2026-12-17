@@ -10,8 +10,8 @@
   "name":"obj_inventario",
   "overriddenProperties":[],
   "parent":{
-    "name":"Hud",
-    "path":"folders/Objetos/Hud.yy",
+    "name":"Hud e Controle",
+    "path":"folders/Objetos/Hud e Controle.yy",
   },
   "parentObjectId":null,
   "persistent":true,
