@@ -115,3 +115,6 @@ global.jornal_sab = false;
 global.final_bom = false;
 global.final_bom_dia = 0;
 Setou_dia = false;
+
+global.documento_aguarda_soltar_x = false;
+global.documento_estado_fechar = 0;

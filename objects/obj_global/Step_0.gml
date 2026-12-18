@@ -144,6 +144,49 @@ else {
 
 #endregion
 
+#region FECHAR DOCUMENTO
+
+if (global.documento_aberto) {
+
+    global.stun = true;
+
+    if (!global.inte) {
+
+        switch (global.documento_estado_fechar) {
+
+            case 0:
+                // O diálogo acabou. Começa a aguardar a soltura do X.
+                global.documento_estado_fechar = 1;
+            break;
+
+            case 1:
+                // Aguarda o jogador soltar X.
+                if (!keyboard_check(ord("X"))) {
+                    global.documento_estado_fechar = 2;
+                }
+            break;
+
+            case 2:
+                // Aguarda um novo pressionamento de X.
+                if (keyboard_check_pressed(ord("X"))) {
+
+                    global.documento_aberto = false;
+                    global.documento_sprite = -1;
+
+                    global.inv_dialogo = false;
+                    global.documento_estado_fechar = 0;
+
+                    global.stun = false;
+                }
+            break;
+
+        }
+
+    }
+
+}
+
+#endregion
 
 #region DIAS E NPCs
 
@@ -232,13 +275,14 @@ switch (global.day) {
 
                     if (global.day == global.Diamlyka && guarda != noone) {
 
-                        guarda.x = 3392;
-                        guarda.y = 1216;
+                        guarda.x = 2483;
+                        guarda.y = 1156;
+						guarda.image_xscale = -1;
+						lyka.x = 2253;
+						lyka.y = 1103;
+						lyka.image_xscale = -1;
 
-                    }
-
-                    lyka.x = 3168;
-                    lyka.y = 1184;
+                    }                   
 
                 }
                 else {
@@ -321,15 +365,16 @@ switch (global.day) {
 
                     lyka_fim = true;
 
-                    if (global.day == global.Diamlyka && guarda != noone) {
+                   if (global.day == global.Diamlyka && guarda != noone) {
 
-                        guarda.x = 3392;
-                        guarda.y = 1216;
+                        guarda.x = 2483;
+                        guarda.y = 1156;
+						guarda.image_xscale = -1;
+						lyka.x = 2253;
+						lyka.y = 1103;
+						lyka.image_xscale = -1;
 
                     }
-
-                    lyka.x = 3168;
-                    lyka.y = 1184;
 
                 }
                 else {
@@ -401,13 +446,14 @@ switch (global.day) {
 
                     if (global.day == global.Diamlyka && guarda != noone) {
 
-                        guarda.x = 3392;
-                        guarda.y = 1216;
+                        guarda.x = 2483;
+                        guarda.y = 1156;
+						guarda.image_xscale = -1;
+						lyka.x = 2253;
+						lyka.y = 1103;
+						lyka.image_xscale = -1;
 
                     }
-
-                    lyka.x = 3168;
-                    lyka.y = 1184;
 
                 }
                 else {
@@ -470,24 +516,9 @@ if (!variable_global_exists("fracasso_iniciado")) {
     global.fracasso_iniciado = false;
 }
 
+// Continua sendo usada pela condição que controla o final de fracasso.
 if (!variable_global_exists("final_bom")) {
     global.final_bom = false;
-}
-
-if (!variable_global_exists("final_bom_dia_definido")) {
-    global.final_bom_dia_definido = false;
-}
-
-if (!variable_global_exists("final_bom_dia")) {
-    global.final_bom_dia = 0;
-}
-
-if (!variable_global_exists("final_bom_transicao")) {
-    global.final_bom_transicao = false;
-}
-
-if (!variable_global_exists("final_bom_dialogo")) {
-    global.final_bom_dialogo = false;
 }
 
 #endregion
@@ -537,77 +568,6 @@ if (global.daycount >= 15 && !global.final_bom) {
     // TERCEIRA ETAPA: reiniciar depois do diálogo
     if (room == Fracasso_1
     && global.fracasso_iniciado
-    && !global.inte) {
-
-        game_restart();
-
-    }
-
-}
-
-#endregion
-
-
-#region FINAL VERDADEIRO
-
-// Registra o dia em que o final foi liberado.
-if (global.final_bom) {
-
-    if (!global.final_bom_dia_definido) {
-
-        global.final_bom_dia = global.daycount;
-        global.final_bom_dia_definido = true;
-
-    }
-
-    // Só inicia a transição depois que o jogador dormir
-    // e o daycount avançar.
-    if (global.daycount > global.final_bom_dia
-    && !global.final_bom_transicao) {
-
-        global.final_bom_transicao = true;
-        global.stun = true;
-
-        global.inte = false;
-        global.inv_dialogo = false;
-        global.final_bom_dialogo = false;
-
-        fadein_fadeout(Final_Bom);
-
-    }
-
-}
-
-
-// INICIAR DIÁLOGO NA SALA DO FINAL
-if (room == Final_Bom) {
-
-    global.stun = true;
-
-    if (!global.final_bom_dialogo) {
-
-        global.inte = true;
-
-        global.id = 209;
-        global.id_max = 219;
-        global.escolha = false;
-
-        global.dialogo_id_anterior = -1;
-        global.dialogo_letras = 0;
-        global.dialogo_timer = 0;
-
-        global.inv_dialogo = false;
-
-        caixa = true;
-
-        global.final_bom_dialogo = true;
-
-    }
-
-    // O último diálogo é o ID 218.
-    // id_max é exclusivo, então não pode comparar com 219.
-    if (global.final_bom_dialogo
-    && global.id >= global.id_max - 1
     && !global.inte) {
 
         game_restart();

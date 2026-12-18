@@ -84,7 +84,8 @@ if (global.day == 4 or global.day == 7){
 
 			idd_escolha1 = 0;
 			idd_escolha2 = 0;
-
+			
+			
 			dialogue_text(idd, idd_max, escolha, idd_escolha1, idd_escolha2, idd_dialogo_escolha);
 			global.Missao_Benjamin = "concluida"
 		break

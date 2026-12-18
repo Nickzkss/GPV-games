@@ -1,6 +1,7 @@
 
 #region CONFIGURAÇÃO
-
+var _player = instance_find(obj_player, 0);
+var _has_item = false;
 // Salva as configurações originais da estante uma única vez
 if (!config_salva) {
 
@@ -35,6 +36,17 @@ if (global.day == 6) {
 }
 else {
 
+    if (_player != noone) {
+        for (var _i = 0; _i < array_length(_player.inventario); _i++) {
+
+            if (_player.inventario[_i] == iten) {
+                _has_item = true;
+                break;
+            }
+
+        }
+    }
+
     idd = idd_normal;
     idd_max = idd_max_normal;
 
@@ -59,15 +71,16 @@ var _pode_interagir = (
 );
 
 // Usa a função original de interação
-dialogue_text(
-    idd,
-    idd_max,
-    escolha,
-    idd_escolha1,
-    idd_escolha2,
-    idd_dialogo_escolha
-);
-
+if (global.day == 6 || !_has_item){
+	dialogue_text(
+	    idd,
+	    idd_max,
+	    escolha,
+	    idd_escolha1,
+	    idd_escolha2,
+	    idd_dialogo_escolha
+	);
+}
 // Marca que o jornal começou
 if (global.day == 6 && _pode_interagir && global.inte) {
 
@@ -105,20 +118,9 @@ if (
     && global.id_dialogo_escolha == idd_dialogo_escolha
 ) {
 
-    var _player = instance_find(obj_player, 0);
+    
 
     if (_player != noone) {
-
-        var _has_item = false;
-
-        for (var _i = 0; _i < array_length(_player.inventario); _i++) {
-
-            if (_player.inventario[_i] == iten) {
-                _has_item = true;
-                break;
-            }
-
-        }
 
         if (!_has_item) {
             array_push(_player.inventario, iten);

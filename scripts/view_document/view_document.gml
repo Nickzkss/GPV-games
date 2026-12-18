@@ -15,15 +15,9 @@ function view_document(sprite, idd, idd_max) {
         global.dialogo_timer = 0;
 
         global.inv_dialogo = true;
+        global.stun = true;
 
-    }
-
-    if (!global.inte) {
-
-        global.documento_aberto = false;
-        global.documento_sprite = -1;
-        global.inv_dialogo = false;
-
+        global.documento_estado_fechar = 0;
     }
 
 }

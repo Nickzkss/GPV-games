@@ -107,6 +107,7 @@
     {"id":{"name":"spr_calendario","path":"sprites/spr_calendario/spr_calendario.yy",},},
     {"id":{"name":"spr_celina_falando","path":"sprites/spr_celina_falando/spr_celina_falando.yy",},},
     {"id":{"name":"spr_celina_lavando","path":"sprites/spr_celina_lavando/spr_celina_lavando.yy",},},
+    {"id":{"name":"spr_complementosotao","path":"sprites/spr_complementosotao/spr_complementosotao.yy",},},
     {"id":{"name":"spr_dument_andr","path":"sprites/spr_dument_andr/spr_dument_andr.yy",},},
     {"id":{"name":"spr_guarda_idle","path":"sprites/spr_guarda_idle/spr_guarda_idle.yy",},},
     {"id":{"name":"spr_guarda_walk","path":"sprites/spr_guarda_walk/spr_guarda_walk.yy",},},

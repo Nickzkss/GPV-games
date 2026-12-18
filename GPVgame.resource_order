@@ -63,6 +63,7 @@
     {"name":"spr_blocoinv","order":2,"path":"sprites/spr_blocoinv/spr_blocoinv.yy",},
     {"name":"spr_calendario","order":1,"path":"sprites/spr_calendario/spr_calendario.yy",},
     {"name":"spr_celina_falando","order":1,"path":"sprites/spr_celina_falando/spr_celina_falando.yy",},
+    {"name":"spr_complementosotao","order":5,"path":"sprites/spr_complementosotao/spr_complementosotao.yy",},
     {"name":"spr_dument_andr","order":1,"path":"sprites/spr_dument_andr/spr_dument_andr.yy",},
     {"name":"spr_guarda_idle","order":1,"path":"sprites/spr_guarda_idle/spr_guarda_idle.yy",},
     {"name":"spr_invbox","order":2,"path":"sprites/spr_invbox/spr_invbox.yy",},

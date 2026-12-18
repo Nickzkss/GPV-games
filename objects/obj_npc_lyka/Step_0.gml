@@ -136,7 +136,7 @@ if ((global.day == 3) or (global.day >= 5 and global.day < 7)) {
                 idd_escolha1 = 0;
                 idd_escolha2 = 0;
 
-                if (!missao) {
+                if (!missao && global.Missao_Lyka != "concluida") {
 
                     dialogue_text(
                         idd,
